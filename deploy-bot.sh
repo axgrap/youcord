@@ -2,6 +2,45 @@
 set -e
 
 echo "Starting YouCord Bot deployment..."
+
+# Validate required environment variables
+MISSING_VARS=()
+
+if [ -z "$DEPLOY_SERVER_URL" ] || [ "$DEPLOY_SERVER_URL" = "***" ]; then
+    MISSING_VARS+=("DEPLOY_SERVER_URL")
+fi
+
+if [ -z "$DEPLOY_SERVER_USER" ] || [ "$DEPLOY_SERVER_USER" = "***" ]; then
+    MISSING_VARS+=("DEPLOY_SERVER_USER")
+fi
+
+if [ -z "$DEPLOY_SERVER_PASS" ] || [ "$DEPLOY_SERVER_PASS" = "***" ]; then
+    MISSING_VARS+=("DEPLOY_SERVER_PASS")
+fi
+
+if [ -z "$BOT_TOKEN" ] || [ "$BOT_TOKEN" = "***" ]; then
+    MISSING_VARS+=("BOT_TOKEN")
+fi
+
+if [ ${#MISSING_VARS[@]} -ne 0 ]; then
+    echo "❌ Missing or empty required secrets:"
+    for var in "${MISSING_VARS[@]}"; do
+        echo "  - $var"
+    done
+    echo ""
+    echo "📝 To fix this:"
+    echo "1. Go to your GitHub repository: https://github.com/$GITHUB_REPOSITORY"
+    echo "2. Navigate to: Settings → Secrets and variables → Actions"
+    echo "3. Add these repository secrets with proper values:"
+    for var in "${MISSING_VARS[@]}"; do
+        echo "   - $var"
+    done
+    echo ""
+    echo "💡 Make sure the values are not empty and don't contain extra spaces"
+    exit 1
+fi
+
+echo "✅ All required secrets are present"
 echo "Server: $DEPLOY_SERVER_URL"
 echo "User: $DEPLOY_SERVER_USER"
 echo "Repository: $GITHUB_REPOSITORY"
