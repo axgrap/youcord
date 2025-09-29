@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  discord-bot:
+    build: .
+    container_name: youcord-bot
+    restart: unless-stopped
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+    volumes:
+      - bot_data:/app/data
+
+volumes:
+  bot_data:
+    name: youcord-bot-data
