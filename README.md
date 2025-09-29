@@ -34,7 +34,18 @@ A Discord bot that automatically collects YouTube links from your messages and c
 
    ![Bot Configuration](docs/image.png)
 
-3. **Set Bot Permissions**
+3. **Enable Privileged Intents** 🔑
+
+   **IMPORTANT**: The bot requires privileged intents to read message content and automatically detect YouTube links.
+
+   - In the "Bot" section, scroll down to "Privileged Gateway Intents"
+   - Enable the following intents:
+     - ✅ **Message Content Intent** (required for auto-detecting YouTube links)
+   - Click "Save Changes"
+
+   > ⚠️ **Without this step, the bot will fail to start with a `PrivilegedIntentsRequired` error**
+
+4. **Set Bot Permissions**
 
    - Go to the "OAuth2" → "URL Generator" section
    - Select "bot" scope
@@ -46,7 +57,7 @@ A Discord bot that automatically collects YouTube links from your messages and c
 
    ![Bot Permissions](docs/image-1.png)
 
-4. **Invite Bot to Server**
+5. **Invite Bot to Server**
 
    - Use the generated URL to invite the bot to your server
    - Or use this pre-configured invite link:
@@ -140,6 +151,57 @@ youcord/
 ## Data Storage
 
 User playlists are stored in `data/playlists.json`. This file is automatically created and managed by the bot. The data persists between bot restarts when using Docker volumes.
+
+## Troubleshooting
+
+### ❌ `PrivilegedIntentsRequired` Error
+
+**Error message:**
+
+```
+discord.errors.PrivilegedIntentsRequired: Shard ID None is requesting privileged intents that have not been explicitly enabled in the developer portal.
+```
+
+**Solution:**
+
+1. Go to the [Discord Developer Portal](https://discord.com/developers/applications)
+2. Select your application
+3. Navigate to the "Bot" section
+4. Scroll down to "Privileged Gateway Intents"
+5. Enable "Message Content Intent"
+6. Click "Save Changes"
+7. Restart your bot
+
+### ❌ Bot Not Responding to Messages
+
+**Possible causes:**
+
+- Message Content Intent not enabled (see above)
+- Bot doesn't have permission to read messages in the channel
+- Bot is not invited to the server with correct permissions
+
+**Solution:**
+
+- Re-invite the bot using the invite link with proper permissions
+- Check channel permissions for the bot role
+
+### ❌ Deployment Fails with Missing Secrets
+
+**Error message:**
+
+```
+❌ Missing or empty required secrets: DEPLOY_SERVER_URL
+```
+
+**Solution:**
+
+1. Go to your GitHub repository
+2. Navigate to Settings → Secrets and variables → Actions
+3. Add the missing repository secrets:
+   - `DEPLOY_SERVER_URL` (server IP/hostname)
+   - `DEPLOY_SERVER_USER` (SSH username)
+   - `DEPLOY_SERVER_PASS` (SSH password)
+   - `BOT_TOKEN` (Discord bot token)
 
 ## Contributing
 
