@@ -101,6 +101,64 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Validate required secrets and variables
+        run: |
+          echo "🔍 Validating required environment variables and secrets..."
+
+          MISSING_VARS=()
+
+          # Check deployment server configuration
+          if [ -z "$DEPLOY_SERVER_URL" ]; then
+            MISSING_VARS+=("DEPLOY_SERVER_URL")
+          fi
+
+          if [ -z "$DEPLOY_SERVER_USER" ]; then
+            MISSING_VARS+=("DEPLOY_SERVER_USER")
+          fi
+
+          if [ -z "$DEPLOY_SERVER_PASS" ]; then
+            MISSING_VARS+=("DEPLOY_SERVER_PASS")
+          fi
+
+          # Check Discord bot token
+          if [ -z "$BOT_TOKEN" ]; then
+            MISSING_VARS+=("BOT_TOKEN")
+          fi
+
+          # Check GitHub-provided variables (should always be present)
+          if [ -z "$GITHUB_TOKEN" ]; then
+            MISSING_VARS+=("GITHUB_TOKEN")
+          fi
+
+          if [ -z "$GITHUB_ACTOR" ]; then
+            MISSING_VARS+=("GITHUB_ACTOR")
+          fi
+
+          if [ -z "$GITHUB_REPOSITORY" ]; then
+            MISSING_VARS+=("GITHUB_REPOSITORY")
+          fi
+
+          # Report results
+          if [ ${#MISSING_VARS[@]} -eq 0 ]; then
+            echo "✅ All required variables are set:"
+            echo "  - DEPLOY_SERVER_URL: ${DEPLOY_SERVER_URL:0:20}..."
+            echo "  - DEPLOY_SERVER_USER: $DEPLOY_SERVER_USER"
+            echo "  - DEPLOY_SERVER_PASS: [HIDDEN]"
+            echo "  - BOT_TOKEN: [HIDDEN]"
+            echo "  - GITHUB_TOKEN: [HIDDEN]"
+            echo "  - GITHUB_ACTOR: $GITHUB_ACTOR"
+            echo "  - GITHUB_REPOSITORY: $GITHUB_REPOSITORY"
+          else
+            echo "❌ Missing required environment variables/secrets:"
+            for var in "${MISSING_VARS[@]}"; do
+              echo "  - $var"
+            done
+            echo ""
+            echo "Please set these secrets in your GitHub repository settings:"
+            echo "Repository → Settings → Secrets and variables → Actions"
+            exit 1
+          fi
+
       - name: Install sshpass
         run: sudo apt-get update && sudo apt-get install -y sshpass
 
