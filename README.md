@@ -16,6 +16,7 @@ A Discord bot that automatically collects YouTube links from your messages and c
 - `!playlist` - View your current playlist (shows first 10 videos)
 - `!clear` - Clear your entire playlist
 - `!export` - Export your playlist as a text file
+- `!scan [count]` - Scan channel messages for YouTube links and create a shareable playlist URL (default: 20 links, max: 100)
 
 ## Setup
 
@@ -146,6 +147,7 @@ youcord/
 - `https://www.youtube.com/watch?v=VIDEO_ID`
 - `https://youtu.be/VIDEO_ID`
 - `https://youtube.com/watch?v=VIDEO_ID`
+- `https://music.youtube.com/watch?v=VIDEO_ID&si=...` (YouTube Music)
 - And other common YouTube URL variations
 
 ## Data Storage
